@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Абдулазиз Ёрматов</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* layout: sticky nav, hero, service marquee, four sections, footer. one column, 900px */
+:root{--bg:#0a0f1d;--panel:#121b30;--panel2:#1a2644;--fg:#eef2fa;--muted:#9aa6bd;--line:#25314b;--accent:#7fb0ff;--accent2:#5fe3c5;--navbg:#0a0f1dcc;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-mode]){--bg:#f2f5fb;--panel:#fff;--panel2:#e8eefa;--fg:#121a2b;--muted:#4f5e7a;--line:#d3dcec;--accent:#2a5fc7;--accent2:#0b8f78;--navbg:#f2f5fbcc;color-scheme:light}}
+:root[data-theme="light"]:not([data-mode]){--bg:#f2f5fb;--panel:#fff;--panel2:#e8eefa;--fg:#121a2b;--muted:#4f5e7a;--line:#d3dcec;--accent:#2a5fc7;--accent2:#0b8f78;--navbg:#f2f5fbcc;color-scheme:light}
+:root[data-mode="light"]{--bg:#f2f5fb;--panel:#fff;--panel2:#e8eefa;--fg:#121a2b;--muted:#4f5e7a;--line:#d3dcec;--accent:#2a5fc7;--accent2:#0b8f78;--navbg:#f2f5fbcc;color-scheme:light}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:35}
+.wrap{max-width:900px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html{scroll-behavior:smooth}
+
+/* background layers */
+.aurora{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(110px);opacity:.26;animation:drift 26s ease-in-out infinite alternate}
+.aurora i:first-child{background:var(--accent);left:-18vmax;top:-22vmax}
+.aurora i:last-child{background:var(--accent2);right:-22vmax;top:30vh;animation-duration:34s;opacity:.18}
+:root[data-mode="light"] .aurora i{opacity:.2}
+@keyframes drift{to{transform:translate(9vmax,6vmax) scale(1.15)}}
+#net{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(380px circle at var(--x,-999px) var(--y,-999px),#5f9bff2e,#5f9bff0d 45%,transparent 70%)}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent);z-index:50}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:55;opacity:0;transition:opacity .2s,width .2s,height .2s,margin .2s,background .2s}
+#ring.on{opacity:.7}
+#ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:#7fb0ff22}
+.marq,header,main,footer{position:relative;z-index:2}
+
+/* nav */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.topnav.sc{border-color:var(--line)}
+.navin{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:var(--bg);background:linear-gradient(135deg,var(--accent),var(--accent2));text-decoration:none}
+.links{display:flex;gap:2px;min-width:0}
+.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:7px 13px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--fg)}
+.links a[aria-current]{color:var(--fg);background:var(--panel2)}
+.ctl{display:flex;align-items:center;gap:6px;margin-left:auto}
+.langs{display:flex;gap:4px}
+@media (max-width:720px){.links{display:none}}
+
+/* buttons */
+.btn,.chip{font:700 .95rem Manrope,system-ui,sans-serif;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.btn{display:inline-block;padding:11px 22px;transform:translate(var(--tx,0px),var(--ty,0px))}
+.chip{padding:6px 13px;font-size:.85rem}
+.btn:hover{transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.08);box-shadow:0 8px 26px #7fb0ff55;border-color:var(--accent)}
+.chip:hover{transform:scale(1.08);border-color:var(--accent);box-shadow:0 6px 18px #7fb0ff44}
+.btn.main{background:linear-gradient(120deg,var(--accent),var(--accent2));border-color:transparent;color:var(--bg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:34px;padding-block:52px 44px}
+.ph{position:relative;isolation:isolate;width:148px;height:148px;flex:none}
+.ph::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--accent),var(--accent2),var(--accent));animation:spin 9s linear infinite}
+.ph::after{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,#7fb0ff44,transparent 66%);z-index:-1}
+.ph img{position:relative;display:block;width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hinfo{flex:1;min-width:min(100%,300px)}
+.live{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:.85rem;color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:ping 2s infinite}
+.live b{color:var(--fg);font-variant-numeric:tabular-nums}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--accent2)}70%,100%{box-shadow:0 0 0 9px transparent}}
+h1{margin:14px 0 0;font-size:clamp(2.1rem,6.4vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.01em;background:linear-gradient(100deg,var(--fg) 35%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:8px 0 0;color:var(--muted);font-size:1.12rem}
+.focus{margin:8px 0 0;color:var(--muted);min-height:1.6em}
+#type{color:var(--accent2);font-weight:700}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-3px;background:var(--accent2);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hinfo .actions{margin-top:22px}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;padding-block:14px;animation:slide 48s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{margin-right:12px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:68px 4px;scroll-margin-top:60px}
+h2{margin:0 0 8px;font-size:clamp(1.55rem,4.2vw,2.1rem);line-height:1.2;font-weight:800}
+h3{margin:0 0 14px;font-size:1.05rem}
+.sub{margin:0 0 20px;color:var(--muted)}
+#about p{max-width:64ch;font-size:1.08rem;margin:0 0 12px}
+[data-rv]{transition:opacity .7s ease,transform .7s ease}
+[data-rv].pre{opacity:0;transform:translateY(22px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:22px 0 22px}
+.stat{padding:20px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-4px);border-color:var(--accent)}
+.num{display:block;font-size:2.5rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lb{display:block;margin-top:10px;color:var(--muted);font-size:.9rem;line-height:1.4}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--accent2);border-radius:999px;color:var(--fg);font-weight:600;font-size:.92rem}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:600;font-size:.9rem}
+.dl{margin:20px 0 0;color:var(--muted);font-size:.88rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.cards li{display:flex;perspective:800px}
+.pi{animation:pi .45s ease both}
+@keyframes pi{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.card{flex:1;display:flex;flex-direction:column;text-align:left;font:inherit;color:var(--fg);cursor:pointer;border:1px solid transparent;border-radius:16px;padding:20px 22px;
+ background:linear-gradient(var(--panel),var(--panel)) padding-box,radial-gradient(220px circle at var(--mx,-999px) var(--my,-999px),var(--accent),var(--line) 70%) border-box;transition:transform .15s,box-shadow .2s}
+.card:hover{box-shadow:0 16px 38px #5f9bff38}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top b{font-size:1.2rem}
+.tag{padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--accent2);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.d{display:block;margin-top:10px;color:var(--muted)}
+.dom{display:block;margin-top:auto;padding-top:16px;color:var(--accent);font-weight:700;font-size:.9rem}
+.cgrid{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;margin-top:22px}
+.cbox{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);min-width:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:11px 0;border-top:1px solid var(--line)}
+h3+.row{border-top:0;padding-top:0}
+.k{flex:none;width:76px;color:var(--muted);font-size:.88rem}
+.v{flex:1 1 170px;min-width:0;overflow-wrap:break-word;user-select:text}
+@media (max-width:480px){.k{flex:1;order:1;width:auto}.cpy{order:2}.v{flex:1 1 100%;order:3}}
+
+/* footer */
+footer{margin-top:72px;border-top:1px solid var(--line)}
+.fin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px 56px;color:var(--muted);font-size:.9rem}
+kbd{font:700 .8rem Manrope,system-ui,sans-serif;padding:2px 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--panel);color:var(--fg)}
+
+/* dialogs, toast, back to top */
+dialog{background:var(--panel);color:var(--fg);border:1px solid var(--accent);border-radius:18px;padding:26px;width:min(440px,calc(100% - 32px));box-sizing:border-box;box-shadow:0 0 60px #5f9bff55}
+dialog::backdrop{background:#050912b3;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+#dt{margin:0}
+#dtag{margin:6px 0 0}
+#dd{margin:14px 0 20px}
+#pal{width:min(560px,calc(100% - 32px));padding:0;overflow:hidden;margin-top:12vh}
+#pq{width:100%;box-sizing:border-box;padding:18px 20px;font:inherit;font-size:1.05rem;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);outline:none}
+#pl{list-style:none;margin:0;padding:8px;max-height:min(50vh,340px);overflow:auto}
+#pl a,#pl button{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;text-decoration:none}
+#pl li.on a,#pl li.on button{background:var(--panel2)}
+#pl .empty{padding:14px 12px;color:var(--muted)}
+.phint{padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:calc(100% - 32px);padding:10px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;z-index:60;transition:opacity .25s,transform .25s;overflow-wrap:anywhere}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#up{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;padding:0;font-size:1.2rem;z-index:30;opacity:0;pointer-events:none}
+#up.on{opacity:1;pointer-events:auto}
+
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .aurora i,.ph::before,.live i,.caret{animation:none}
+ .track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+ .track [aria-hidden]{display:none}
+ .marq{-webkit-mask-image:none;mask-image:none}
+ .btn,.chip,.card,.stat,[data-rv],dialog[open],.pi{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i></div><canvas id="net" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><div id="bar" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+<nav class="topnav" id="topnav" aria-label="Menu"><div class="wrap navin">
+<a class="brand" href="#hero" data-go="hero" aria-label="Abdulaziz Yormatov">AY</a>
+<div class="links">
+<a href="#about" data-go="about" data-i18n="nv_about">О нём</a>
+<a href="#stats" data-go="stats" data-i18n="nv_stats">В цифрах</a>
+<a href="#products" data-go="products" data-i18n="nv_products">Продукты</a>
+<a href="#contact" data-go="contact" data-i18n="nv_contact">Контакты</a>
+</div>
+<div class="ctl">
+<button type="button" class="chip" id="pbtn"><span id="pk">Ctrl K</span></button>
+<button type="button" class="chip" id="theme"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<div class="langs"><button type="button" class="chip" data-lang="ru">RU</button><button type="button" class="chip" data-lang="uz">UZ</button><button type="button" class="chip" data-lang="en">EN</button></div>
+</div></div></nav>
+<header id="hero"><div class="wrap hero">
+<div class="ph"><img id="hero-img" src="photo.png" alt="Абдулазиз Ёрматов"></div>
+<div class="hinfo">
+<span class="live"><i></i><b id="clock">--:--</b><span data-i18n="cityS">Ташкент</span></span>
+<h1 data-i18n="name">Абдулазиз Ёрматов</h1>
+<p class="role" data-i18n="role">Операционный директор (COO), Tezcode</p>
+<p class="focus"><span data-i18n="focusL">Фокус:</span> <span id="type">управление операциями</span><i class="caret"></i></p>
+<div class="actions"><a class="btn main" href="https://t.me/mr_abdulaziz_yormatov" target="_blank" rel="noopener" data-i18n="write">Написать в Telegram</a><a class="btn" href="#products" data-go="products" data-i18n="see">Смотреть продукты</a></div>
+</div></div></header>
+<div class="marq"><div class="track" id="track"></div></div>
+<main>
+<section id="about"><div class="wrap">
+<h2 data-rv data-i18n="about">О нём</h2>
+<p data-rv data-i18n="p1">Абдулазиз отвечает за ежедневную работу Tezcode, IT-компании из Ташкента, которая делает программные и AI-решения.</p>
+<p data-rv data-i18n="p2">На нём официальные документы и договоры ООО «TEZ KOD», работа с клиентами и партнёрами по контрактам и платежи.</p>
+</div></section>
+<section id="stats"><div class="wrap">
+<h2 data-rv data-i18n="statsT">Tezcode в цифрах</h2>
+<div class="stats" data-rv>
+<div class="stat"><span class="num">2024</span><span class="lb" data-i18n="st_year">год основания</span></div>
+<div class="stat"><span class="num" data-count="4">4</span><span class="lb" data-i18n="st_prod">работающих продукта</span></div>
+<div class="stat"><span class="num" data-count="6">6</span><span class="lb" data-i18n="st_div">направлений</span></div>
+<div class="stat"><span class="num" data-count="3">3</span><span class="lb" data-i18n="st_lang">языка: UZ, RU, EN</span></div>
+<div class="stat"><span class="num" data-count="30">30</span><span class="lb" data-i18n="st_sup">дней бесплатной поддержки после запуска</span></div>
+</div>
+<div data-rv><span class="badge" data-i18n="itpark">Резидент IT Park Uzbekistan, сертификат №6237</span></div>
+<p class="dl" data-rv data-i18n="divs">Направления Tezcode</p>
+<div class="chips" data-rv><span class="pill">Systems</span><span class="pill">Custom</span><span class="pill">AI agents and platforms</span><span class="pill">Teams</span><span class="pill">Labs</span><span class="pill">Academy</span></div>
+</div></section>
+<section id="products"><div class="wrap">
+<h2 data-rv data-i18n="products">Продукты Tezcode</h2>
+<p class="sub" data-rv data-i18n="hint">Выберите категорию или нажмите на карточку</p>
+<div class="filters" role="group" data-rv><button type="button" class="chip" data-f="all" aria-pressed="true" data-i18n="f_all">Все</button><button type="button" class="chip" data-f="retail" aria-pressed="false" data-i18n="f_retail">Ритейл</button><button type="button" class="chip" data-f="health" aria-pressed="false" data-i18n="f_health">Медицина</button><button type="button" class="chip" data-f="commerce" aria-pressed="false" data-i18n="f_commerce">Онлайн-торговля</button><button type="button" class="chip" data-f="auto" aria-pressed="false" data-i18n="f_auto">Авто</button></div>
+<ul class="cards" data-rv>
+<li data-cat="retail"><button type="button" class="card" data-name="RAOS" data-key="raos" data-url="raos.uz" data-cat="retail"><span class="top"><b>RAOS</b><span class="tag" data-i18n="f_retail">Ритейл</span></span><span class="d" data-i18n="raos">Касса, склад, клиенты и отчёты магазина в одном приложении</span><span class="dom">raos.uz ↗</span></button></li>
+<li data-cat="health"><button type="button" class="card" data-name="CoreMed" data-key="core" data-url="coremed.uz" data-cat="health"><span class="top"><b>CoreMed</b><span class="tag" data-i18n="f_health">Медицина</span></span><span class="d" data-i18n="core">Медтех-экосистема: HamshiraGo (медсестра на дом), ClinicaGo (CRM для клиник) и Salomat AI</span><span class="dom">coremed.uz ↗</span></button></li>
+<li data-cat="commerce"><button type="button" class="card" data-name="MaxSavdo" data-key="max" data-url="maxsavdo.uz" data-cat="commerce"><span class="top"><b>MaxSavdo</b><span class="tag" data-i18n="f_commerce">Онлайн-торговля</span></span><span class="d" data-i18n="max">Превращает Instagram-аккаунт в Telegram-магазин с корзиной и заказами, без комиссии</span><span class="dom">maxsavdo.uz ↗</span></button></li>
+<li data-cat="auto"><button type="button" class="card" data-name="TezDetal" data-key="detal" data-url="tezdetal.uz" data-cat="auto"><span class="top"><b>TezDetal</b><span class="tag" data-i18n="f_auto">Авто</span></span><span class="d" data-i18n="detal">Маркетплейс автозапчастей: поиск по модели или VIN и магазины рядом</span><span class="dom">tezdetal.uz ↗</span></button></li>
+</ul>
+</div></section>
+<section id="contact"><div class="wrap">
+<h2 data-rv data-i18n="contactT">Связаться</h2>
+<div class="cgrid" data-rv>
+<div class="cbox"><h3 data-i18n="c_p">Абдулазиз</h3>
+<div class="actions"><a class="btn" href="https://t.me/mr_abdulaziz_yormatov" target="_blank" rel="noopener">Telegram</a><a class="btn" href="https://www.linkedin.com/in/abdulaziz-yormatov-724287418" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Abdulaziz1214" target="_blank" rel="noopener">GitHub</a><button type="button" class="btn" id="copy" data-i18n="copyTg">Скопировать Telegram</button></div></div>
+<div class="cbox"><h3 data-i18n="c_c">Компания Tezcode</h3>
+<div class="row"><span class="k" data-i18n="c_phone">Телефон</span><span class="v">+998 91 777 66 09</span><button type="button" class="chip cpy" data-i18n="cp">Копировать</button></div>
+<div class="row"><span class="k" data-i18n="c_email">Почта</span><span class="v">tezcode@tezcode.dev</span><button type="button" class="chip cpy" data-i18n="cp">Копировать</button></div>
+<div class="row"><span class="k" data-i18n="c_tg">Telegram</span><span class="v">@tezcode_managament</span><button type="button" class="chip cpy" data-i18n="cp">Копировать</button></div>
+<div class="row"><span class="k" data-i18n="c_office">Офис</span><span class="v" data-i18n="c_addr">Ташкент, проспект Амира Темура, 10</span><button type="button" class="chip cpy" data-i18n="cp">Копировать</button></div>
+</div></div>
+</div></section>
+</main>
+<footer><div class="wrap fin"><span data-i18n="foot">Сайт-визитка. Данные взяты с публичных страниц Tezcode.</span><span><kbd id="kk">Ctrl K</kbd> <span data-i18n="palBtn">Команды</span></span></div></footer>
+<button type="button" class="chip" id="up">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dtag"><span class="tag"></span></p><p id="dd"></p><div class="actions"><a class="btn main" id="dl" target="_blank" rel="noopener" data-i18n="open">Открыть сайт</a><button type="button" class="btn" id="dc" data-i18n="close">Закрыть</button></div></dialog>
+<dialog id="pal"><input id="pq" type="text" autocomplete="off" spellcheck="false"><ul id="pl"></ul><div class="phint" id="phint"></div></dialog>
+<script>
+const T={"ru": {"name": "Абдулазиз Ёрматов", "role": "Операционный директор (COO), Tezcode", "cityS": "Ташкент", "focusL": "Фокус:", "write": "Написать в Telegram", "see": "Смотреть продукты", "nv_about": "О нём", "nv_stats": "В цифрах", "nv_products": "Продукты", "nv_contact": "Контакты", "about": "О нём", "p1": "Абдулазиз отвечает за ежедневную работу Tezcode, IT-компании из Ташкента, которая делает программные и AI-решения.", "p2": "На нём официальные документы и договоры ООО «TEZ KOD», работа с клиентами и партнёрами по контрактам и платежи.", "statsT": "Tezcode в цифрах", "st_year": "год основания", "st_prod": "работающих продукта", "st_div": "направлений", "st_lang": "языка: UZ, RU, EN", "st_sup": "дней бесплатной поддержки после запуска", "itpark": "Резидент IT Park Uzbekistan, сертификат №6237", "divs": "Направления Tezcode", "products": "Продукты Tezcode", "hint": "Выберите категорию или нажмите на карточку", "f_all": "Все", "f_retail": "Ритейл", "f_health": "Медицина", "f_commerce": "Онлайн-торговля", "f_auto": "Авто", "raos": "Касса, склад, клиенты и отчёты магазина в одном приложении", "core": "Медтех-экосистема: HamshiraGo (медсестра на дом), ClinicaGo (CRM для клиник) и Salomat AI", "max": "Превращает Instagram-аккаунт в Telegram-магазин с корзиной и заказами, без комиссии", "detal": "Маркетплейс автозапчастей: поиск по модели или VIN и магазины рядом", "open": "Открыть сайт", "close": "Закрыть", "copied": "Скопировано", "copyTg": "Скопировать Telegram", "cp": "Копировать", "theme": "Сменить тему", "contactT": "Связаться", "c_p": "Абдулазиз", "c_c": "Компания Tezcode", "c_phone": "Телефон", "c_email": "Почта", "c_tg": "Telegram", "c_office": "Офис", "c_addr": "Ташкент, проспект Амира Темура, 10", "foot": "Сайт-визитка. Данные взяты с публичных страниц Tezcode.", "palBtn": "Команды", "palPh": "Введите команду…", "palEmpty": "Ничего не найдено", "palHint": "↑ ↓ выбрать · Enter выполнить · Esc закрыть", "go": "Перейти:", "langP": "Язык:", "op": "Открыть", "pr": "Продукт:", "top": "Наверх", "focus": ["управление операциями", "договоры", "официальные документы", "платежи", "работа с партнёрами"], "svc": ["AI-видеоаналитика", "AI-автоматизация", "POS-система", "CRM для клиник", "AI-агенты", "Автоматизация бизнеса", "Интеграция CRM", "Мониторинг сотрудников", "IT-услуги", "Найм разработчиков"]}, "uz": {"name": "Abdulaziz Yormatov", "role": "Tezcode operatsion direktori (COO)", "cityS": "Toshkent", "focusL": "Yoʻnalish:", "write": "Telegram orqali yozish", "see": "Mahsulotlarni koʻrish", "nv_about": "U haqida", "nv_stats": "Raqamlarda", "nv_products": "Mahsulotlar", "nv_contact": "Aloqa", "about": "U haqida", "p1": "Abdulaziz Toshkentdagi Tezcode IT-kompaniyasining kundalik ishlari uchun masʼul. Kompaniya dasturiy va sunʼiy intellekt yechimlarini yaratadi.", "p2": "«TEZ KOD» MChJning rasmiy hujjatlari va shartnomalari, mijozlar va hamkorlar bilan shartnoma ishlari hamda toʻlovlar uning zimmasida.", "statsT": "Raqamlarda Tezcode", "st_year": "tashkil topgan yil", "st_prod": "ishlayotgan mahsulot", "st_div": "yoʻnalish", "st_lang": "til: UZ, RU, EN", "st_sup": "ishga tushgandan keyin bepul yordam kuni", "itpark": "IT Park Uzbekistan rezidenti, 6237-sonli guvohnoma", "divs": "Tezcode yoʻnalishlari", "products": "Tezcode mahsulotlari", "hint": "Toifani tanlang yoki kartani bosing", "f_all": "Hammasi", "f_retail": "Chakana savdo", "f_health": "Tibbiyot", "f_commerce": "Onlayn savdo", "f_auto": "Avto", "raos": "Doʻkon kassasi, ombori, mijozlari va hisobotlari bitta ilovada", "core": "Tibbiy texnologiyalar ekotizimi: HamshiraGo (uyga hamshira), ClinicaGo (klinikalar uchun CRM) va Salomat AI", "max": "Instagram sahifasini savatcha va buyurtmalari bor Telegram-doʻkonga aylantiradi, komissiyasiz", "detal": "Avto ehtiyot qismlar marketpleysi: model yoki VIN boʻyicha qidiruv va yaqin doʻkonlar", "open": "Saytni ochish", "close": "Yopish", "copied": "Nusxalandi", "copyTg": "Telegramni nusxalash", "cp": "Nusxalash", "theme": "Mavzuni almashtirish", "contactT": "Bogʻlanish", "c_p": "Abdulaziz", "c_c": "Tezcode kompaniyasi", "c_phone": "Telefon", "c_email": "Pochta", "c_tg": "Telegram", "c_office": "Ofis", "c_addr": "Toshkent, Amir Temur shoh
